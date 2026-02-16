@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  creationTimestamp: null
+  labels:
+    app: hello-minikube
+  name: hello-minikube
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hello-minikube
+  strategy: {}
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: hello-minikube
+    spec:
+      containers:
+        - image: kicbase/echo-server
+          name: echo-server
+          ports:
+            - containerPort: 8080
+          resources: {}
+status: {}
